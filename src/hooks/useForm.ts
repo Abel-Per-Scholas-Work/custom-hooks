@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-function useForm(initialValues, validate, onSubmit) {
+function useForm(initialValues: any, validate: any, onSubmit: any) {
 	// 1. Create state for form values and errors
-	const [values, setValues] = useState(initialValues);
+	const [values, setValues] = useState<any>(initialValues);
 
 	// 2. Create handleChange - updates the right field as the user types
 	function handleChange(e) {}
