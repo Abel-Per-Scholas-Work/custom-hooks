@@ -1,7 +1,10 @@
+import InClassExamples from "./components/InClassExamples";
+
 function App() {
+	//call our custom Hooks
 	return (
 		<>
-			<h1>Custom Hooks</h1>
+			<InClassExamples />
 		</>
 	);
 }
