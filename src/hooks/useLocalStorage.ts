@@ -21,5 +21,14 @@ export default function useLocalStorage(key: string, initialValue: any) {
 		}
 	});
 
-	useEffect(() => {}, []);
+	//When the Key or the storevalue changes the useEffect run again
+	useEffect(() => {
+		try {
+			localStorage.setItem(key, JSON.stringify(storeValue));
+		} catch (error) {
+			console.log(error);
+		}
+	}, [key, storeValue]);
+
+	return [storeValue, setStoreValue];
 }
