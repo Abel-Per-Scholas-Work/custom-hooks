@@ -1,10 +1,12 @@
-import InClassExamples from "./components/InClassExamples";
+//import InClassExamples from "./components/InClassExamples";
+import DebounceSearchDemo from "./components/DebounceSearchDemo";
 
 function App() {
 	//call our custom Hooks
 	return (
 		<>
-			<InClassExamples />
+			<DebounceSearchDemo />
+			{/* <InClassExamples /> */}
 		</>
 	);
 }
