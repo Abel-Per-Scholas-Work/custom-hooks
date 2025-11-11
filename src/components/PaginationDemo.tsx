@@ -22,7 +22,7 @@ function PaginationDemo() {
 	} = usePagination(items.length, itemsPerPage);
 
 	// TODO: map over the currentItems and show each item in the jsx
-	const currentItems = items.slice(startIndex, endIndex);
+	const currentItems = items.slice(startIndex, endIndex + 1);
 
 	// TODO:
 
@@ -44,7 +44,32 @@ function PaginationDemo() {
 				<div>Total Items: {items.length}</div>
 			</div>
 
-			<div>{/* map over the currentItems and show each item here*/}</div>
+			<div>
+				{currentItems.map((el, i) => {
+					return (
+						<p>
+							{i + 1}. {el}
+						</p>
+					);
+				})}
+			</div>
+			<div>
+				<button onClick={prevPage}>Previous</button>
+				<div>
+					<p>
+						Page
+						<input
+							type="number"
+							min={currentPage}
+							max={totalPages}
+							value={currentPage}
+							onChange={(e) => setPage(Number(e.target.value))}
+						/>
+						of {endIndex}
+					</p>
+				</div>
+				<button onClick={nextPage}>Next</button>
+			</div>
 		</div>
 	);
 }
