@@ -54,7 +54,9 @@ function PaginationDemo() {
 				})}
 			</div>
 			<div>
-				<button onClick={prevPage}>Previous</button>
+				<button onClick={prevPage} disabled={!canPrevPage}>
+					Previous
+				</button>
 				<div>
 					<p>
 						Page
@@ -68,7 +70,9 @@ function PaginationDemo() {
 						of {endIndex}
 					</p>
 				</div>
-				<button onClick={nextPage}>Next</button>
+				<button onClick={nextPage} disabled={!canNextPage}>
+					Next
+				</button>
 			</div>
 		</div>
 	);
