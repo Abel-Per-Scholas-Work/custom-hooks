@@ -28,7 +28,9 @@ function PaginationDemo() {
 
 	return (
 		<div>
-			<h2>Pagination Demo</h2>
+			<div className="text-2xl font-bold text-center">
+				<h2>Pagination Demo</h2>
+			</div>
 			<div>
 				<select
 					value={itemsPerPage}
