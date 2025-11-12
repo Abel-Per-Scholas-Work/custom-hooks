@@ -36,7 +36,7 @@ function PaginationDemo() {
 					Items per page:
 					<select
 						value={itemsPerPage}
-						className="bg-slate-500 px-2 rounded-sm"
+						className="bg-slate-900 px-2 rounded-sm"
 						onChange={(e) => setItemsPerPage(parseInt(e.target.value))}>
 						<option value="5">5</option>
 						<option value="10">10</option>
