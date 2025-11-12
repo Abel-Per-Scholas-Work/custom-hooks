@@ -32,6 +32,7 @@ function PaginationDemo() {
 				<h2>Pagination Demo</h2>
 			</div>
 			<div>
+				Items per page:
 				<select
 					value={itemsPerPage}
 					onChange={(e) => setItemsPerPage(parseInt(e.target.value))}>
@@ -40,7 +41,6 @@ function PaginationDemo() {
 					<option value="15">15</option>
 					<option value="20">20</option>
 				</select>
-
 				<div>Total Items: {items.length}</div>
 			</div>
 
@@ -67,12 +67,29 @@ function PaginationDemo() {
 							value={currentPage}
 							onChange={(e) => setPage(Number(e.target.value))}
 						/>
-						of {endIndex}
+						of {totalPages}
 					</p>
 				</div>
 				<button onClick={nextPage} disabled={!canNextPage}>
 					Next
 				</button>
+			</div>
+			<div>
+				<p>
+					Showing items {startIndex + 1} - {endIndex + 1} (Total on this page:
+					{totalPages})
+				</p>
+			</div>
+			<div>
+				{Array.from({ length: totalPages }).map((_, index) => {
+					console.log(index, "and ", currentPage, totalPages);
+					return (
+						<button key={index} onClick={() => setPage(index + 1)}>
+							{currentPage === index + 1 && "Page"}
+							{index + 1}
+						</button>
+					);
+				})}
 			</div>
 		</div>
 	);
